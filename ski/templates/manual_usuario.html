@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+{% set active_page = 'manual_usuario' %}
+{% block title %}Manual de usuario · Balancea{% endblock %}
+{% block page_heading %}Manual de usuario{% endblock %}
+
+{% block content %}
+  <div class="bc-manual-hero mb-4">
+    <span class="bc-badge-soft" style="background: rgba(255,255,255,0.18); color:#fff;">
+      <i class="bi bi-life-preserver me-1"></i>Guía paso a paso
+    </span>
+    <h3 class="fw-bold mt-3 mb-2">Todo lo que necesitas para usar Balancea</h3>
+    <p class="mb-0" style="max-width:640px;">
+      Aprende a subir tu balance, clasificarlo según NIIF 18, generar tu Estado de Rendimiento
+      Financiero y aprovechar las herramientas de gestión de Balancea, en un solo lugar.
+    </p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-3">
+      <nav class="bc-manual-nav bc-card p-2" id="manual-nav">
+        <a class="nav-link" href="#inicio"><i class="bi bi-house-door"></i> Inicio</a>
+        <a class="nav-link" href="#subir-balance"><i class="bi bi-cloud-upload"></i> Subir balance</a>
+        <a class="nav-link" href="#clasificacion"><i class="bi bi-ui-checks"></i> Clasificación</a>
+        <a class="nav-link" href="#estado-resultados"><i class="bi bi-file-earmark-bar-graph"></i> Estado de Rendimiento</a>
+        <a class="nav-link" href="#tendencias"><i class="bi bi-graph-up-arrow"></i> Tendencias</a>
+        <a class="nav-link" href="#packs"><i class="bi bi-box-seam"></i> Packs</a>
+        <a class="nav-link" href="#mis-documentos"><i class="bi bi-folder2-open"></i> Mis documentos</a>
+        <a class="nav-link" href="#configuracion"><i class="bi bi-gear"></i> Configuración</a>
+        <a class="nav-link" href="#preguntas-frecuentes"><i class="bi bi-question-circle"></i> Preguntas frecuentes</a>
+      </nav>
+    </div>
+
+    <div class="col-lg-9">
+      <div class="bc-manual-content" style="position:relative;">
+
+        <!-- Inicio -->
+        <section id="inicio" class="bc-manual-section bc-card p-4 mb-4">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="bc-manual-icon"><i class="bi bi-house-door"></i></span>
+            <div>
+              <h4 class="fw-bold mb-1">Inicio</h4>
+              <p class="text-muted-soft mb-0">Tu punto de partida: el estado de tus balances y el avance de cada tarea.</p>
+            </div>
+          </div>
+          <p class="mb-2">En el <strong>Inicio</strong> encuentras:</p>
+          <ul class="mb-3">
+            <li>El botón <strong>Subir Información Contable</strong>, que inicia el flujo de 3 pasos: subir, revisar la clasificación y generar el Estado de Rendimiento Financiero.</li>
+            <li>Los indicadores financieros se calculan con las cuentas del balance cargado más recientemente. Mientras haya cuentas pendientes de revisión, sus resultados pueden cambiar. Sin un balance con cuentas, no se muestran cifras.</li>
+            <li><strong>Tus balances recientes</strong>: los tres últimos archivos, su periodo, estado (Borrador o Completado) y el paso en que vas. Haz clic en el progreso o en la flecha para continuar con ese balance; «Ver todos» abre el historial.</li>
+            <li><strong>Créditos de informes</strong>: el Pack activo con sus informes incluidos, usados y restantes. Si aún no tienes un Pack, verás el botón <strong>Comprar pack</strong>.</li>
+            <li>Un recordatorio de que NIIF 18 reemplaza a la NIC 1 y no sustituye la NIIF para PYMES: valida su aplicabilidad con tu contador.</li>
+          </ul>
+          <div class="bc-manual-tip">
+            <i class="bi bi-lightbulb me-1"></i>
+            Un balance sin informe generado se elimina automáticamente a los 30 minutos de haberse cargado.
+            En sus últimos 10 minutos verás el aviso "Se borra en X min si no terminas". Puedes volver a subir el archivo cuando quieras.
+          </div>
+        </section>
+
+        <!-- Subir balance -->
+        <section id="subir-balance" class="bc-manual-section bc-card p-4 mb-4">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="bc-manual-icon"><i class="bi bi-cloud-upload"></i></span>
+            <div>
+              <h4 class="fw-bold mb-1">Subir balance</h4>
+              <p class="text-muted-soft mb-0">Paso 1 de 3: carga tu balance (y opcionalmente tu libro mayor).</p>
+            </div>
+          </div>
+          <ol class="bc-manual-steps">
+            <li>
+              <strong>Descarga los importadores.</strong> Usa <em>Importador_balance.xlsx</em> e
+              <em>Importador_libro_mayor.xlsx</em> para asegurarte de que el formato coincida con lo que Balancea espera leer.
+            </li>
+            <li>
+              <strong>Indica el periodo y la moneda.</strong> Si el nombre del balance contiene un único año, se usa ese año; verifica que corresponda al contenido. Si no contiene un año inequívoco, escríbelo manualmente. Selecciona también la moneda de presentación.
+            </li>
+            <li>
+              <strong>Adjunta el Balance (obligatorio).</strong> Debe ser un archivo <strong>.xlsx</strong> con una hoja llamada
+              <strong>«Balance»</strong>; de ahí se leen las cuentas de resultado (ingresos, costos y gastos).
+            </li>
+            <li>
+              <strong>Adjunta el Libro Mayor (opcional).</strong> También en .xlsx, con una hoja por cada cuenta de resultado.
+              Si lo subes, Balancea asocia los movimientos a cada cuenta para que puedas ver su detalle después.
+            </li>
+            <li>
+              <strong>Haz clic en «Validar y clasificar».</strong> Balancea clasifica automáticamente cada cuenta según NIIF 18 y
+              te lleva a la pantalla de <a href="#clasificacion">Clasificación</a>.
+            </li>
+          </ol>
+          <div class="bc-manual-tip mt-2">
+            <i class="bi bi-info-circle me-1"></i>
+            Un archivo por periodo (máximo 20 MB). Si el archivo no es un .xlsx válido, no tiene la hoja «Balance» o no contiene
+            cuentas de resultado, verás un mensaje de error y podrás intentarlo de nuevo.
+          </div>
+        </section>
+
+        <!-- Clasificación -->
+        <section id="clasificacion" class="bc-manual-section bc-card p-4 mb-4">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="bc-manual-icon"><i class="bi bi-ui-checks"></i></span>
+            <div>
+              <h4 class="fw-bold mb-1">Clasificación</h4>
+              <p class="text-muted-soft mb-0">Paso 2 de 3: revisa y confirma la categoría NIIF 18 que Balancea sugirió para cada cuenta.</p>
+            </div>
+          </div>
+          <ul class="mb-3">
+            <li>La tabla muestra cada cuenta de resultados con su importe y su <strong>categoría NIIF 18</strong> sugerida: Operación, Inversión, Financiación, Impuestos a las ganancias u Operaciones discontinuadas. El panel lateral resume cuántas cuentas hay en cada categoría.</li>
+            <li>Haz clic en <span class="bc-icon-btn bc-icon-btn-si d-inline-flex" style="width:24px;height:24px;"><i class="bi bi-check-lg" style="font-size:0.7rem;"></i></span> para confirmar la categoría. Con <span class="bc-icon-btn bc-icon-btn-no d-inline-flex" style="width:24px;height:24px;"><i class="bi bi-x-lg" style="font-size:0.7rem;"></i></span> ves el criterio que usó Balancea para sugerirla.</li>
+            <li>Si la categoría no te parece correcta, escribe una <strong>observación</strong> (por ejemplo, "es un interés de préstamo bancario") y guárdala con <i class="bi bi-arrow-repeat"></i>: Balancea reasigna la categoría según tu descripción y la cuenta vuelve a quedar pendiente para que la confirmes.</li>
+            <li>El botón <strong>Marcar todas revisadas</strong> confirma de una vez las cuentas pendientes con sus categorías actuales.</li>
+            <li>La barra superior muestra cuántas cuentas llevas revisadas del total.</li>
+          </ul>
+          <div class="bc-manual-tip">
+            <i class="bi bi-shield-check me-1"></i>
+            Debes revisar al menos una cuenta para continuar. Solo las cuentas revisadas se incluyen en el Estado de Rendimiento Financiero; las pendientes quedan fuera.
+          </div>
+        </section>
+
+        <!-- Estado de Rendimiento Financiero -->
+        <section id="estado-resultados" class="bc-manual-section bc-card p-4 mb-4">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="bc-manual-icon"><i class="bi bi-file-earmark-bar-graph"></i></span>
+            <div>
+              <h4 class="fw-bold mb-1">Estado de Rendimiento Financiero</h4>
+              <p class="text-muted-soft mb-0">Paso 3 de 3: tu estado financiero armado según NIIF 18 (versión simplificada), listo para exportar.</p>
+            </div>
+          </div>
+          <ul class="mb-3">
+            <li>Se muestran las cuentas revisadas agrupadas por categoría. En Operación, Balancea identifica las cuentas de <strong>ventas</strong> (ingresos de actividades ordinarias, como «Ingresos por obras» o «Ventas») y de <strong>costo de ventas</strong> (cuentas «Costo de …») y calcula la <strong>Ganancia bruta</strong> = ventas − costo de ventas. Es un subtotal adicional: solo aparece si se identifican ambos tipos de cuenta.</li>
+            <li>Luego se muestran los subtotales obligatorios de NIIF 18 (<strong>Resultado operativo</strong> y <strong>Resultado antes de financiación e impuestos a las ganancias</strong>) y el <strong>Resultado del periodo</strong>. Impuestos y operaciones discontinuadas solo aparecen si hay cuentas en esas categorías.</li>
+            <li>Haz clic en una cuenta (<em>Ver movimientos</em>) para consultar el detalle importado del libro mayor.</li>
+            <li>El panel lateral muestra el resultado del periodo, su margen sobre los ingresos y el número de cuentas por categoría.</li>
+            <li>Con <strong>Generar PDF</strong> eliges si el informe incluye solo el año actual o si <strong>compara</strong> con el año anterior (disponible si ese balance tiene cuentas revisadas). Cada PDF usa <strong>1 informe</strong> de tu <a href="#packs">Pack</a>.</li>
+            <li>Si no tienes informes disponibles, el botón cambia a <strong>Comprar pack de informes</strong>.</li>
+            <li>El PDF queda guardado y disponible en <a href="#mis-documentos">Mis documentos</a>.</li>
+          </ul>
+          <div class="bc-manual-tip">
+            <i class="bi bi-exclamation-circle me-1"></i>
+            Este es un borrador de apoyo: revisa cuentas, partidas y notas con tu contador. La nota de desglose de gastos por naturaleza que exige NIIF 18 aún no está implementada.
+          </div>
+        </section>
+
+        <!-- Tendencias -->
+        <section id="tendencias" class="bc-manual-section bc-card p-4 mb-4">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="bc-manual-icon"><i class="bi bi-graph-up-arrow"></i></span>
+            <div>
+              <h4 class="fw-bold mb-1">Tendencias</h4>
+              <p class="text-muted-soft mb-0">Comparativos y alertas a partir de tus Estados de Rendimiento Financiero generados.</p>
+            </div>
+          </div>
+          <ul class="mb-3">
+            <li><strong>Comparativos:</strong> gráfico de evolución anual de márgenes (bruto y operativo) y una tabla con Ventas, Costo de ventas, Ganancia bruta y Resultado operativo frente al año anterior: los periodos en monto, la variación en % y una evaluación <em>Favorable</em> o <em>Desfavorable</em>.</li>
+            <li><strong>Alertas:</strong> avisos con una sugerencia de acción, por ejemplo cuando el costo de ventas supera las ventas, el resultado operativo es negativo, las ventas caen un 20% o más, o los costos, gastos o el margen operativo se deterioran 5 puntos porcentuales o más. Los umbrales son orientativos, no promedios del sector.</li>
+            <li>Todos los Packs incluyen esta sección. Necesitas haber generado al menos un informe PDF para ver datos, y un balance del año anterior para comparar o recibir alertas de variación.</li>
+          </ul>
+        </section>
+
+        <!-- Packs -->
+        <section id="packs" class="bc-manual-section bc-card p-4 mb-4">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="bc-manual-icon"><i class="bi bi-box-seam"></i></span>
+            <div>
+              <h4 class="fw-bold mb-1">Packs</h4>
+              <p class="text-muted-soft mb-0">Compra los informes que necesitas para generar tus Estados de Rendimiento Financiero.</p>
+            </div>
+          </div>
+          <ul class="mb-3">
+            <li><strong>Express:</strong> 1 informe · $12.990 CLP.</li>
+            <li><strong>Plus:</strong> 3 informes · $35.970 CLP.</li>
+            <li><strong>Pro:</strong> 5 informes · $49.950 CLP.</li>
+            <li>Son pagos únicos, no recurrentes. Todos los Packs incluyen acceso a Tendencias.</li>
+            <li>Al comprar eliges un <strong>medio de pago</strong>: tarjeta de crédito, tarjeta de débito o transferencia bancaria.</li>
+            <li>Cada PDF generado consume 1 informe. Debes usar todos los informes disponibles antes de comprar otro Pack.</li>
+            <li>Si llegaste desde el Estado de Rendimiento Financiero, al comprar volverás a esa pantalla para generar tu PDF.</li>
+          </ul>
+          <div class="bc-manual-tip">
+            <i class="bi bi-info-circle me-1"></i>
+            En este ambiente local, el pago es simulado: no se realiza ningún cobro real.
+          </div>
+        </section>
+
+        <!-- Mis documentos -->
+        <section id="mis-documentos" class="bc-manual-section bc-card p-4 mb-4">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="bc-manual-icon"><i class="bi bi-folder2-open"></i></span>
+            <div>
+              <h4 class="fw-bold mb-1">Mis documentos</h4>
+              <p class="text-muted-soft mb-0">Historial de todo lo que has subido, generado y pagado en Balancea.</p>
+            </div>
+          </div>
+          <ul class="mb-3">
+            <li><strong>Balances:</strong> archivo, periodo, estado (Borrador o Archivado) y fecha de carga.</li>
+            <li><strong>Libros mayores:</strong> los archivos de libro mayor asociados a cada balance.</li>
+            <li><strong>Estado de Rendimiento Financiero:</strong> los PDF generados, que puedes descargar <i class="bi bi-download"></i> o eliminar.</li>
+            <li><strong>Historial de pagos:</strong> compras de Packs con su monto, concepto, medio de pago y fecha. Puedes quitar pagos individuales o vaciar la lista; se ocultan del historial y los créditos disponibles se conservan.</li>
+            <li>Elimina un documento con <i class="bi bi-trash"></i>, o usa <strong>Borrar historial de documentos</strong> para eliminar los balances, libros mayores e informes.</li>
+          </ul>
+          <div class="bc-manual-tip">
+            <i class="bi bi-exclamation-triangle me-1"></i>
+            Eliminar un balance o un libro mayor borra también sus cuentas e informes asociados. Es una acción permanente: no queda una copia de respaldo dentro de la aplicación.
+          </div>
+        </section>
+
+        <!-- Configuración -->
+        <section id="configuracion" class="bc-manual-section bc-card p-4 mb-4">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="bc-manual-icon"><i class="bi bi-gear"></i></span>
+            <div>
+              <h4 class="fw-bold mb-1">Configuración</h4>
+              <p class="text-muted-soft mb-0">Datos generales de tu empresa.</p>
+            </div>
+          </div>
+          <ul class="mb-3">
+            <li>Edita el <strong>nombre</strong> de tu empresa (no puede quedar vacío).</li>
+            <li>Elige el <strong>rubro</strong>: Finanzas, Constructoras, Comercial, Servicios profesionales, Restaurantes y cafés, Manufactura, Tecnología, Transporte y logística, Farmacia u <strong>Otro</strong> (escribe el tuyo, hasta 50 caracteres).</li>
+            <li>Cambia la <strong>moneda</strong> con la que se presentan tus informes.</li>
+            <li>Guarda con <strong>Guardar cambios</strong>.</li>
+          </ul>
+        </section>
+
+        <!-- FAQ -->
+        <section id="preguntas-frecuentes" class="bc-manual-section bc-card p-4 mb-4">
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="bc-manual-icon"><i class="bi bi-question-circle"></i></span>
+            <div>
+              <h4 class="fw-bold mb-1">Preguntas frecuentes</h4>
+              <p class="text-muted-soft mb-0">Dudas comunes sobre el uso de Balancea.</p>
+            </div>
+          </div>
+          <div class="accordion bc-manual-faq" id="manualFaq">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  ¿Qué pasa si mi archivo de Excel tiene errores de formato?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#manualFaq">
+                <div class="accordion-body">
+                  Balancea ignora filas no numéricas o mal formateadas en las columnas de montos, en vez de
+                  interrumpir la carga. Aun así, te recomendamos usar las plantillas descargables para evitar
+                  diferencias en el orden de las columnas.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  ¿Es obligatorio subir el Libro Mayor?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#manualFaq">
+                <div class="accordion-body">
+                  No. El Libro Mayor es opcional. Si lo subes, podrás ver el detalle de movimientos de cada
+                  cuenta en la pantalla de Clasificación, pero el Estado de Rendimiento Financiero se puede
+                  generar solo con el archivo de Balance.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  ¿Por qué no veo datos en Tendencias?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#manualFaq">
+                <div class="accordion-body">
+                  <a href="#tendencias">Tendencias</a> muestra datos una vez que has generado al menos un informe PDF
+                  desde el Estado de Rendimiento Financiero. Para ver comparativos y alertas de variación también
+                  necesitas un balance del año anterior. Revisa <a href="#packs">Packs</a> para ver cómo conseguir informes.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                  ¿Puedo corregir la categoría NIIF 18 de una cuenta?
+                </button>
+              </h2>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#manualFaq">
+                <div class="accordion-body">
+                  Sí. En Clasificación escribe una observación sobre la cuenta (por ejemplo, "es un interés de
+                  préstamo bancario") y guárdala con el botón de reclasificar: Balancea reasigna la categoría
+                  según lo que describas y te pide confirmarla de nuevo.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                  ¿Se realiza algún cobro real al comprar un Pack?
+                </button>
+              </h2>
+              <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#manualFaq">
+                <div class="accordion-body">
+                  No. Este es un ambiente local de demostración: la compra de Packs es simulada, sin ningún cobro real.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                  ¿Por qué desapareció un balance que subí?
+                </button>
+              </h2>
+              <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#manualFaq">
+                <div class="accordion-body">
+                  Los balances que no llegan a generar un informe se eliminan automáticamente 30 minutos después de
+                  cargarse. Vuelve a subir el archivo y completa los 3 pasos antes de ese plazo.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                  No puedo comprar otro Pack, ¿qué hago?
+                </button>
+              </h2>
+              <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#manualFaq">
+                <div class="accordion-body">
+                  Solo puedes comprar un nuevo Pack cuando has usado todos los informes del actual. Cada PDF que
+                  generas desde el Estado de Rendimiento Financiero consume uno.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll('.bc-manual-nav a[href^="#"], .bc-manual-content a[href^="#"]').forEach(function (enlace) {
+    enlace.addEventListener('click', function (evento) {
+      var destino = document.getElementById(enlace.hash.slice(1));
+      if (!destino) return;
+
+      evento.preventDefault();
+      destino.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+      history.replaceState(null, '', enlace.hash);
+
+      if (enlace.closest('.bc-manual-nav')) {
+        document.querySelectorAll('.bc-manual-nav .nav-link').forEach(function (item) {
+          item.classList.toggle('active', item === enlace);
+        });
+      }
+    });
+  });
+</script>
+{% endblock %}
